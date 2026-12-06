@@ -2,31 +2,26 @@
 
 ## Session Description
 
-Want to build trustworthy agentic solutions? You need end-to-end observability and security that is built-in and not bolted-on. In this workshop, we’ll look at the Foundry Control Plane in Microsoft Foundry and go hands-on with three key features - Evaluations, Tracing and Red Teaming - and build intuition for using the “Operate” tab on the Foundry portal as a command center for monitoring our deployed solutions for insights.
-
+This hands-on workshop demonstrates how to build and operate an observable AI agent with Microsoft Foundry. You will create a travel assistant, add tools and agent workflows, capture traces, evaluate quality and safety, and run adversarial red-team scans. The labs use both the Foundry portal and the Azure AI Projects SDK so you can follow the agent lifecycle from setup through iterative improvement.
 
 ## Application Scenario
 
-We'll use a familiar scenario across all labs, allowing us to think about features and outcomes in the context of a real-world use case. 
-
-**Contoso Travel** is a fictitious mid-size travel agency whose team of human advisors can no longer keep up with the volume of customer inquiries. They need an AI-powered travel assistant — a system of intelligent agents that can search real inventory, make personalized recommendations, and plan multi-leg trips just like their best human advisors.
-
-In this workshop, we'll look at how you can build this application with observability in focus, picking one of two potential paths for implementation.
+The labs use **Contoso Travel**, a fictional travel agency that wants an AI assistant to answer travel questions and help plan trips. In the code-first path, the assistant uses Python function tools to search the sample flight, hotel, and car-rental data in `labs/data/contoso-travel/`. The workshop focuses on agent behavior and operations; it is not a production travel booking system.
 
 ## Getting Started
 
-Want to just dive in? Visit the [Lab Setup](./labs/notebooks/0-setup/lab-00-setup-project.md) page to get started. But first, complete scanning the rest of this README to get more context.
+Start with the [Lab Setup guide](./labs/notebooks/0-setup/lab-00-setup-project.md) to create the Azure resources, then follow the [workshop guide](./labs/README.md) to configure Codespaces and choose a development path.
 
 ## Workshop Outline
 
-The workshop is designed in three sections:
-1. Project Setup - using Foundry Portal
-1. Code-First - using Foundry SDK
-1. Code-First - using Foundry Skills
+The workshop has three stages:
+1. **Project setup** in the Microsoft Foundry portal (shared by both paths).
+1. **Code-first with the Foundry SDK**: follow the notebooks and write the agent workflow yourself.
+1. **Code-first with Foundry Skills**: use an AI coding assistant to guide development and exploration.
 
-Complete the first section - then pick one of the two options to proceed further. You can always do the second option at a later time. _We recommend trying option 2, which was just recently released in preview_ - it is in active development (so expect some issues or changes to occur) making it a great opportunity for feedback.
+Complete project setup, then choose either code-first path. The SDK notebooks are the reproducible, step-by-step route; the Skills path is AI-assisted and may be less deterministic.
 
-**Read on to learn more about each option**
+Both paths use the same Foundry project and focus on prompt agents, tracing, evaluation, and red teaming.
 
 <br/>
 
@@ -39,59 +34,75 @@ Here's what you'll achieve by completing this lab:
 1. Experience the streamlined agent creation workflow
 1. Create a Foundry project with an agent, model & app insights
 
-Then, spend a few minutes using this sample agent to explore the observability features in the Foundry portal before writing a single line of code:
-- Tracing - try a test prompt - observe trace elements in portal
-- Evaluations - explore default metrics - create a new evaluation run
-- Red Teaming - explore risks & attacks - create a red teaming scan
+Before writing code, use the portal agent to explore the built-in observability features: inspect a trace, run an evaluation, and start a red-team scan.
 
 **Then, it's time to move from plan to prototype** and go code-first!
 
 
 ### Path 1: Code-First - With Foundry SDK
 
-Think of this as the **traditional development path** for code-first. You'll complete a structured set of notebooks that explore tracing, evaluations and red-teaming and understand the code yourself.
+This is the structured, hands-on path. The Python notebooks create a Contoso Travel prompt agent, add local data-backed tools, orchestrate specialist agents, export traces, run evaluations, and perform red-team testing.
 
-You will walk away with a better intution for what each feature does - and have a sandbox (notebook) you can customize to explore more on each feature. **We will use this to build a multi-agent workflow for Contoso Travel**.
+See the [Prompt Agents guide](./labs/notebooks/1-prompt-agents/README.md) for the notebook sequence.
 
 
-### Path 2: Code-First - With Foundry Skills 🆕
+### Path 2: Code-First - With Foundry Skills
 
-Think of this as the **future development path** for code-first. 
-You'll use an early preview version of Foundry Skills and see how this allows you to guide the development without having to understand the specifics of code implementation.
+This path uses Foundry Skills in a coding assistant to guide development and observability tasks. It is an AI-assisted, less deterministic alternative to following each SDK notebook directly.
 
-You will walk away with an intuition for what the new _observe_ sub-skill does - and have a sandbox you can revisit to explore further steps in this conversation, on your own. This path is non-deterministic. We may all start with the same prompt, but our next steps will be guided by our own responses to the coding agent.
+The Skills path is still evolving and may change with the extension and skill versions.
 
-Visit the [Lab Setup](./labs/notebooks/0-setup/lab-00-setup-project.md) page to get started.
-
-<br/>
-
-## Microsoft Foundry Tools & Experiences
-
-Microsoft Foundry provides different tools and features to streamline developer experiences for both low-code and code-first developers. We have instrumented this repository with a _devcontainer_ that has all dependencies pre-installed so you can use this as a sandbox to explore any of the following later:
-
-- Foundry Portal - low-code UI experience perfect for initial planning
-- Foundry SDK - code-first experience perfect for complex prototyping
-- AI Toolkit Extension - bring low-code UI experiences into VS Code
-- Copilot for Azure Extension - bring "skills" into VS Code for coding agents
-- Azure CLI & Azure Developer CLI - command-line tools to simplify infra setup
-
-In our default paths, we prioritize _starting_ at the Foundry Portal then getting familiar with either the Foundry SDK option (traditional way) or Foundry Skills option (coding agent way) as the next step.
+For environment setup and workshop sequencing, see the [workshop guide](./labs/README.md).
 
 <br/>
 
-## Future Work: Explore Hosted Agents
+## Azure Services and Architecture
 
-Keep an eye on the repo for updates over the next few weeks. Our goal is to add additional paths as described below - which can explore Foundry Skills and end-to-end observability workflows for _hosted agent_ implementations for the same Contoso Travel scenario.
+| Service | How the workshop uses it |
+|---|---|
+| **Microsoft Foundry project / Azure AI Services** | Hosts the project endpoint and prompt agents created in the portal and through the Azure AI Projects SDK. |
+| **Model deployment in Foundry** | Supplies the language model used by the agents. Deploy a model in the portal and set its deployment name in the local environment configuration. |
+| **Foundry evaluations and red teaming** | Evaluates agent outputs for quality and safety, and runs configured adversarial scans against the agent. |
+| **Azure Monitor / Application Insights** | Receives OpenTelemetry traces from the tracing lab and lets you inspect agent and tool execution. Link an Application Insights resource to the Foundry project. |
+| **Microsoft Entra ID and Azure CLI** | The setup script uses `az login` to discover project settings; the SDK notebooks use `DefaultAzureCredential` for Azure authentication. |
 
+At a high level, the workflow is:
 
-| Approach | Path | Framework | Best For |
-|----------|--------|-----------|----------|
-| **Prompt Agents** | `1-prompt-agents/` | Azure AI Projects SDK | Simple agents defined via instructions + tools, no custom hosting |
-| **Hosted Agents (MAF)** | `2-hosted-agents-maf/` | Microsoft Agent Framework | Custom Python agents with in-process tools, business logic, ML models |
-| **Hosted Agents (LangGraph)** | `3-hosted-agents-langgraph/` | LangGraph + Foundry Adapter | Declarative graph-based agents with visual control flow and conditional routing |
+```text
+Portal setup and model deployment
+        |
+        v
+Foundry prompt agent <--- Python tools over sample Contoso Travel CSV data
+        |
+        +--> OpenTelemetry traces --> Application Insights
+        +--> Foundry evaluations --> quality and safety results
+        +--> Foundry red teaming --> adversarial test results
+```
 
-One takeaway is that evaluation and red-teaming are **agent-agnostic** — they test external behavior through Responses API regardless of how hat agent was implementated. Tracing is where the **approaches differ** most, giving you progressively deeper visibility from prompt → MAF → LangGraph.
+## Implementation and Deployment Workflow
 
+1. **Create the Azure resources.** In the Foundry portal, create a project in a resource group, deploy a supported model, create a starter agent, and link Application Insights. Follow [Lab 00](./labs/notebooks/0-setup/lab-00-setup-project.md).
+1. **Prepare the development environment.** Fork the repository and open it in GitHub Codespaces, or use the provided devcontainer locally. The container config installs Python, Azure CLI, Azure Developer CLI, and the VS Code extensions used by the workshop.
+1. **Configure access.** In the terminal, run `bash labs/notebooks/setup-env.sh`. Sign in with Azure CLI when prompted and select the resource group containing the Foundry project. The script discovers the project endpoint, model deployment, and (when available) Application Insights settings and writes them to `labs/notebooks/.env`.
+1. **Build the agent.** Install dependencies from `requirements.txt` if they are not already installed. Open the notebooks under `labs/notebooks/1-prompt-agents/` and run cells in order. The Azure AI Projects SDK creates and invokes agents in the Foundry project; Python function tools search the checked-in sample CSV data.
+1. **Observe and improve.** In the tracing notebook, configure OpenTelemetry and send telemetry to Application Insights. Run the evaluation and red-teaming notebooks, review results in Foundry, then refine the instructions, tools, or workflow and repeat.
+1. **Clean up.** When finished, delete the workshop resource group if it is no longer needed and stop the Codespace.
+
+### What gets deployed?
+
+The Azure deployment in this workshop is the **Foundry project, model deployment, and managed prompt agents**. The SDK notebooks run from the Codespace or local Python environment and call the Foundry project. This repository does not include infrastructure-as-code templates, a separately hosted web application/API, or a CI/CD deployment pipeline. The devcontainer's Azure CLI and Azure Developer CLI are developer tools; they do not automatically provision the project.
+
+Keep credentials local. The setup script may place a model API key and telemetry connection string in `labs/notebooks/.env`; this file is git-ignored. Do not copy secrets into notebooks or commit them.
+
+## Repository Layout
+
+| Path | Contents |
+|---|---|
+| `labs/notebooks/0-setup/` | Portal project setup and Codespaces instructions. |
+| `labs/notebooks/1-prompt-agents/` | SDK notebooks for setup, agent creation, tools, workflows, tracing, evaluation, and red teaming. |
+| `labs/data/contoso-travel/` | Fictional travel inventory and evaluation samples used in the labs. |
+| `.devcontainer/` | Reproducible Codespaces/devcontainer configuration. |
+| `requirements.txt` | Python SDK, telemetry, notebook, and agent framework dependencies. |
 
 ## Relevant Resources 
 
